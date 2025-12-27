@@ -1,0 +1,164 @@
+/* Importation de police (ex: Google Fonts - Montserrat pour un look moderne) */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap");
+
+:root {
+  /* Variables de couleurs basiques pour la cohérence */
+  --color-primary-text: white;
+  --color-secondary-text: #995435;
+  --color-background-dark: #baa179;
+  --color-button-bg: rgba(
+    255,
+    255,
+    255,
+    0.1
+  ); /* Boutons légèrement transparents */
+  --color-link-hover: #baa179;
+}
+
+/* 1. Styles Généraux et Rétablissement */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  background-color: var(--color-background-dark);
+  color: var(--color-primary-text);
+  /* Centrage du contenu dans la fenêtre */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* On veut que le contenu soit en haut, pas au centre vertical */
+  min-height: 100vh;
+  padding: 20px 10px; /* Petit padding pour éviter de coller les bords sur mobile */
+}
+
+/* Conteneur principal qui définit la largeur maximale de la page */
+.container {
+  width: 100%;
+  max-width: 450px; /* Largeur typique pour une page de liens "Linktree-style" */
+  position: relative;
+  text-align: center;
+  padding-top: 50px; /* Espace pour la section de profil */
+}
+
+/* 2. Styles de l'Arrière-plan (pour reproduire le style des lignes colorées) */
+.background-art {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -1;
+  /* Création des bandes stylisées avec un gradient ou une image de fond complexe */
+  /* Ce gradient est une approximation des lignes colorées de l'image */
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0) 50%,
+    #00aaff 50%,
+    #00aaff 55%,
+    #ff00aa 55%,
+    #ff00aa 60%,
+    #ffff00 60%,
+    #ffff00 65%
+  );
+  background-size: 200% 200%;
+  background-position: top right;
+  opacity: 0.8;
+}
+
+/* 3. Section de Profil (Photo et Nom) */
+.profile-section {
+  margin-bottom: 40px;
+}
+
+.profile-pic-container {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 15px;
+  border-radius: 10%;
+  overflow: hidden;
+}
+
+.profile-pic {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.artist-name {
+  font-size: 2.2em;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.artist-nickname {
+  font-size: 1em;
+  font-weight: 400;
+  color: var(--color-secondary-text);
+}
+
+/* 4. Section des Liens (Boutons) */
+.links-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* Espace entre les boutons */
+  padding: 0 10px; /* Petit padding sur les côtés si besoin */
+}
+
+.link-button {
+  /* Style du bouton */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 15px 20px;
+  text-decoration: none;
+  color: var(--color-primary-text);
+  background-color: var(--color-button-bg);
+  border-radius: 30px; /* Coins très arrondis */
+  font-size: 1.1em;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.3); /* Bordure fine pour l'effet 3D */
+  transition: background-color 0.3s, transform 0.1s;
+}
+
+.link-button:hover {
+  background-color: var(--color-link-hover);
+  transform: translateY(-2px); /* Petit effet de soulèvement au survol */
+}
+
+/* Icônes dans les boutons */
+.link-button i {
+  margin-right: 10px;
+  font-size: 1.3em;
+  /* Les couleurs des icônes peuvent être surchargées si vous voulez les couleurs des marques */
+}
+
+/* Couleurs spécifiques des icônes (optionnel mais recommandé) */
+.spotify i {
+  color: #1db954;
+}
+.apple-music i {
+  color: #fc3c44;
+}
+.tik-tok i {
+  color: #69c9d0;
+}
+.website i {
+  color: #fff;
+}
+
+/* Rendre le texte du lien principal plus visible au-dessus de l'icône dans l'image originale */
+.link-button span {
+  position: relative;
+  z-index: 2; /* S'assure que le texte et l'icône sont au-dessus de l'effet central */
+}
+
+/* Pour le texte 'Spotify' dans l'image qui est plus petit et centré */
+/* J'ai opté pour un design plus clair avec icône à gauche, mais si vous voulez exactement le même style de texte centré sous une icône invisible, vous pouvez ajuster. */
+/* Le code actuel (flex) est plus moderne pour les Linktree. */
